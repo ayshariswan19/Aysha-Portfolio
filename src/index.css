@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Light Mode — Crisp White & Classic Navy Blue */
+  --bg-page: #FFFFFF;
+  --bg-secondary: #F1F5FA;
+  --bg-card: #FFFFFF;
+  --bg-nav: rgba(255, 255, 255, 0.92);
+  --bg-drawer: #FFFFFF;
+
+  --text-primary: #0B1F3A;
+  --text-body: #243B55;
+  --text-secondary: #4F647D;
+
+  --accent-peach: #93B4E2;
+  --accent-terracotta: #1E40AF;
+  --accent-badge-bg: #EDF3FB;
+  --accent-tint: rgba(30, 64, 175, 0.11);
+
+  --border-subtle: #DCE4F0;
+
+  /* Primary Button (Light: Deep Navy #0B1F3A -> hover Royal Navy #1E40AF) */
+  --btn-primary-bg: #0B1F3A;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover-bg: #1E40AF;
+  --btn-primary-hover-text: #FFFFFF;
+
+  /* Navy Contrast Bands (Stats Bar, Featured Projects, Footer in Light Mode) */
+  --bg-band: #0B1F3A;
+  --bg-band-card: #122B4D;
+  --bg-band-thumb: #08172B;
+  --bg-band-surface: rgba(255, 255, 255, 0.1);
+  --border-band: rgba(255, 255, 255, 0.16);
+  --text-band-primary: #FFFFFF;
+  --text-band-secondary: #D6E2F1;
+  --text-band-muted: #9FB4CF;
+  --btn-band-bg: #FFFFFF;
+  --btn-band-text: #0B1F3A;
+  --btn-band-hover-bg: #DCE8F8;
+
+  --modal-backdrop: rgba(11, 31, 58, 0.72);
+  --toast-bg: #0B1F3A;
+  --toast-text: #FFFFFF;
+  --danger-text: #B23B26;
+  --tagline-gradient: linear-gradient(90deg, #0B1F3A 0%, #2563EB 34%, #7C3AED 68%, #0D9488 100%);
+  --name-shimmer-gradient: linear-gradient(110deg, #0B1F3A 20%, #1E40AF 42%, #3B82F6 50%, #1E40AF 58%, #0B1F3A 80%);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* Dark Mode — Deep Midnight Navy & Crisp White */
+  --bg-page: #091526;
+  --bg-secondary: #10223A;
+  --bg-card: #162D4C;
+  --bg-nav: rgba(9, 21, 38, 0.92);
+  --bg-drawer: #10223A;
+
+  --text-primary: #FFFFFF;
+  --text-body: #E6EEF8;
+  --text-secondary: #B7C8DE;
+
+  --accent-peach: #93C5FD;
+  --accent-terracotta: #60A5FA;
+  --accent-badge-bg: #162D4C;
+  --accent-tint: rgba(96, 165, 250, 0.18);
+
+  --border-subtle: #264166;
+
+  /* Primary Button (Dark: Crisp White #FFFFFF with Navy text -> hover Ice White #DCE8F8) */
+  --btn-primary-bg: #FFFFFF;
+  --btn-primary-text: #0B1F3A;
+  --btn-primary-hover-bg: #DCE8F8;
+  --btn-primary-hover-text: #091526;
+
+  /* Elevated Navy Bands (Stats Bar, Featured Projects, Footer in Dark Mode) */
+  --bg-band: #10223A;
+  --bg-band-card: #162D4C;
+  --bg-band-thumb: #091526;
+  --bg-band-surface: #162D4C;
+  --border-band: #264166;
+  --text-band-primary: #FFFFFF;
+  --text-band-secondary: #D6E2F1;
+  --text-band-muted: #9CB3CF;
+  --btn-band-bg: #FFFFFF;
+  --btn-band-text: #0B1F3A;
+  --btn-band-hover-bg: #DCE8F8;
+
+  --modal-backdrop: rgba(5, 13, 24, 0.84);
+  --toast-bg: #162D4C;
+  --toast-text: #FFFFFF;
+  --danger-text: #F08A78;
+  --tagline-gradient: linear-gradient(90deg, #FFFFFF 0%, #60A5FA 35%, #A78BFA 70%, #2DD4BF 100%);
+  --name-shimmer-gradient: linear-gradient(110deg, #60A5FA 20%, #93C5FD 42%, #FFFFFF 50%, #93C5FD 58%, #60A5FA 80%);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+    transition-duration: 300ms !important;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+@keyframes nameShimmer {
+  0% {
+    background-position: 120% 50%;
+  }
+  60%, 100% {
+    background-position: -20% 50%;
+  }
+}
+
+.animate-name-shimmer {
+  background-size: 240% 100%;
+  animation: nameShimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes profileFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-profile-float {
+  animation: profileFloat 6s ease-in-out infinite;
+}
+
+@keyframes profileBlobMorph {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    border-radius: 44% 56% 48% 52% / 50% 46% 54% 50%;
+  }
+  50% {
+    transform: scale(1.035) rotate(2deg);
+    border-radius: 50% 50% 44% 56% / 46% 54% 48% 52%;
+  }
+}
+
+.animate-profile-blob {
+  animation: profileBlobMorph 9s ease-in-out infinite;
+}
+
+@keyframes orbitDash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -580;
+  }
+}
+
+.animate-orbit-dash {
+  animation: orbitDash 14s linear infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 4.5s ease-in-out infinite;
+}
